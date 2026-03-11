@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lituania Machango · Consultoria de Vistos</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fc;
+            color: #1e2b3a;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* ---------- HERO SLIDESHOW ---------- */
+        .hero-slideshow {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #0a1a2b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            filter: brightness(0.6) contrast(1.1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide-caption {
+            position: absolute;
+            z-index: 5;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+            max-width: 550px;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(3px);
+            border-radius: 20px;
+            border-left: 6px solid #ffd966;
+        }
+
+        .slide-caption h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-caption p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .caption-1 { bottom: 20%; left: 10%; }
+        .caption-2 { bottom: 20%; right: 10%; text-align: right; border-left: none; border-right: 6px solid #ffd966; }
+        .caption-3 { top: 25%; left: 10%; }
+        .caption-4 { bottom: 25%; left: 10%; }  /* saúde mais à esquerda */
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+            padding: 2rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            animation: fadeUp 1.2s ease-out;
+        }
+
+        .hero-content .slogan {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .hero-content .intro-text {
+            font-size: 1.4rem;
+            font-weight: 400;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            color: rgba(255,255,255,0.95);
+        }
+
+        .btn-hero {
+            background: white;
+            color: #0b2e4a;
+            border: none;
+            padding: 1.2rem 3.5rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.4);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-hero:hover {
+            background: #f0f5ff;
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 20, 40, 0.5);
+            border-color: white;
+        }
+
+        .btn-hero:hover i {
+            transform: translateX(6px);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            color: rgba(255,255,255,0.8);
+            font-size: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            animation: bounce 2.2s infinite;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* LOADING (sem texto) */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 26, 43, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid rgba(255,255,255,0.2);
+            border-top-color: #ffd966;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Conteúdo principal */
+        .main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .main-content.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* cabeçalho com logo */
+        .business-card {
+            background: linear-gradient(135deg, #0b2a4a 0%, #123b6e 100%);
+            color: white;
+            border-radius: 32px;
+            padding: 1.8rem 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 30px -10px rgba(0, 30, 60, 0.3);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .logo-placeholder {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .brand .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .contact-header {
+            background: rgba(255,255,255,0.12);
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            font-size: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .contact-header i {
+            margin-right: 8px;
+            color: #ffd966;
+        }
+
+        .contact-header a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* welcome card com estatísticas atualizadas */
+        .welcome-card {
+            background: white;
+            border-radius: 40px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            box-shadow: 0 15px 30px -10px rgba(0,30,50,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            border: 1px solid rgba(0,70,120,0.1);
+        }
+
+        .welcome-text {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .welcome-text h3 {
+            font-size: 2rem;
+            color: #0b2e4a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .welcome-text p {
+            font-size: 1.1rem;
+            color: #2d4b6e;
+            margin-bottom: 1.2rem;
+        }
+
+        .stats-mini {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f3d6b;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #5e7c9c;
+        }
+
+        .welcome-photo {
+            flex: 1;
+            min-width: 180px;
+            background: #e8f0fe;
+            border-radius: 30px;
+            padding: 1rem;
+            text-align: center;
+            border: 3px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .welcome-photo img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 30px;
+            margin-bottom: 0.8rem;
+        }
+
+        /* serviços */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem 1rem;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 8px 18px rgba(0,20,40,0.06);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(0,53,102,0.08);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 35px -12px rgba(7, 48, 85, 0.2);
+            border-color: #1f6fb0;
+            background: #f9fdff;
+        }
+
+        .service-card i {
+            font-size: 2.6rem;
+            background: #e8f0fe;
+            padding: 1rem;
+            border-radius: 60px;
+            color: #0f3d6b;
+            margin-bottom: 1rem;
+            transition: 0.2s;
+        }
+
+        .service-card:hover i {
+            background: #0f3d6b;
+            color: white;
+        }
+
+        /* equipa */
+        .team-section {
+            margin: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0b2e4a;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .photo-item {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem 1rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            border: 1px solid #d0e2f5;
+            transition: 0.2s;
+        }
+
+        .photo-item:hover {
+            box-shadow: 0 20px 30px -8px rgba(0,60,120,0.15);
+        }
+
+        .photo-item .img-placeholder {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        .photo-item .img-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-item p {
+            font-weight: 600;
+            color: #0b2e4a;
+            font-size: 1.1rem;
+        }
+
+        /* formulário - tamanho exato como o anterior (proporcional) */
+        .form-wrapper {
+            background: white;
+            border-radius: 48px;
+            padding: 2.5rem;
+            box-shadow: 0 30px 45px -15px rgba(0, 34, 68, 0.2);
+            margin: 4rem 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-weight: 600;
+            color: #1f3b58;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            border: 1.5px solid #e2eaf2;
+            border-radius: 24px;
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fcff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1f6fb0;
+            box-shadow: 0 0 0 4px rgba(26, 99, 172, 0.15);
+        }
+
+        .checkbox-line {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .checkbox-line input {
+            width: 22px;
+            height: 22px;
+            accent-color: #1d6fb0;
+        }
+
+        .btn {
+            background: #0b2e4a;
+            color: white;
+            border: none;
+            padding: 1.1rem 2.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(11, 46, 74, 0.3);
+        }
+
+        .btn:hover {
+            background: #154e7a;
+            transform: translateY(-3px);
+        }
+
+        .feedback-message {
+            background: #e5f2e5;
+            color: #1d6320;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            margin-top: 2rem;
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feedback-message.show {
+            display: flex;
+        }
+
+        /* SEÇÃO DE AVALIAÇÕES NO FINAL (conforme pedido) */
+        .testimonials-section {
+            background: white;
+            border-radius: 48px;
+            padding: 3rem 2rem;
+            margin: 4rem 0 2rem;
+            box-shadow: 0 25px 40px -15px rgba(0, 34, 68, 0.15);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: #f4f9ff;
+            padding: 2rem 1.5rem;
+            border-radius: 30px;
+            border-bottom: 5px solid #ffd966;
+            transition: 0.2s;
+        }
+
+        .testimonial-card:hover {
+            transform: scale(1.02);
+            background: #e9f2fc;
+        }
+
+        .testimonial-card .stars {
+            color: #f5b342;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: #1e3b5c;
+            margin-bottom: 1.2rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            background: #b3c9e2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0b2e4a;
+            font-weight: bold;
+        }
+
+        .testimonial-card.add-feedback {
+            background: #e0ebf9;
+            border: 2px dashed #1f6fb0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .testimonial-card.add-feedback i {
+            font-size: 2.5rem;
+            color: #1f6fb0;
+            margin-bottom: 0.8rem;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: #5e7c9c;
+            border-top: 1px solid #cddef5;
+            padding-top: 2rem;
+        }
+
+        @media (max-width: 750px) {
+            .hero-content .slogan { font-size: 2.5rem; }
+            .btn-hero { font-size: 1.2rem; padding: 1rem 2.5rem; }
+            .form-grid, .form-group.full-width { grid-column: span 1; }
+            .caption-1, .caption-2, .caption-3, .caption-4 { position: static; margin: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADING -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- HERO SLIDESHOW -->
+    <section class="hero-slideshow" id="heroSection">
+        <div class="slide active" style="background-image: url('slide1.png');">
+            <div class="slide-caption caption-1"><h2>Vistos de Estudante</h2><p>Realize o sonho de estudar no exterior com segurança.</p></div>
+        </div>
+        <div class="slide" style="background-image: url('slide2.png');">
+            <div class="slide-caption caption-2"><h2>Visto de Trabalho</h2><p>Autorização e suporte para a sua carreira internacional.</p></div>
+        </div>
+        <div class="slide" style="background-image: url('slide3.png');">
+            <div class="slide-caption caption-4"><h2>Saúde sem fronteiras</h2><p>Acompanhamento para tratamentos no estrangeiro.</p></div>
+        </div>
+        <div class="slide" style="background-image: url('slide4.png');">
+            <div class="slide-caption caption-2"><h2>NIF, NISS e mais</h2><p>Serviços administrativos com agilidade e confiança.</p></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="slogan">Seu futuro começa aqui</div>
+            <div class="intro-text">Lituania Machango — consultoria de vistos e serviços administrativos com atendimento profissional, seguro e personalizado.</div>
+            <button class="btn-hero" id="startButton"><span>Começar</span> <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="scroll-hint"><i class="fas fa-chevron-down"></i><span>clique no botão</span></div>
+    </section>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main-content" id="mainContent">
+        <div class="container">
+            <!-- cabeçalho com logo LM.jpg -->
+            <div class="business-card">
+                <div class="logo-area">
+                    <div class="logo-placeholder"><img src="LM.jpeg" alt="Logo Lituania Machango"></div>
+                    <div class="brand"><h1>LITUANIA MACHANGO</h1><div class="tagline"><i class="fas fa-passport"></i> Consultoria de Vistos & Serviços</div></div>
+                </div>
+                <div class="contact-header">
+                    <span><i class="fas fa-phone-alt"></i> <a href="tel:+351916518440">916 518 440</a></span>
+                    <span><i class="fas fa-envelope"></i> <a href="mailto:lituania.cuna@gmail.com">lituania.cuna@gmail.com</a></span>
+                </div>
+            </div>
+
+            <!-- welcome card com 5 anos e +70 vistos -->
+            <div class="welcome-card">
+                <div class="welcome-text">
+                    <h3><i class="fas fa-hand-peace" style="color:#1f6fb0;"></i> Bem-vindo à nossa consultoria</h3>
+                    <p>Somos especialistas em vistos e serviços administrativos. Atendimento humanizado, processos ágeis e taxa de sucesso comprovada.</p>
+                    <div class="stats-mini">
+                        <div class="stat-item"><span class="stat-number">+70</span> <span class="stat-label">vistos concedidos</span></div>
+                        <div class="stat-item"><span class="stat-number">5</span> <span class="stat-label">anos de experiência</span></div>
+                        <div class="stat-item"><span class="stat-number">98%</span> <span class="stat-label">clientes satisfeitos</span></div>
+                    </div>
+                </div>
+                <div class="welcome-photo">
+                    <img src="mae1.png" alt="Lituania Machango">
+                    <p><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star" style="color:gold;"></i></p>
+                </div>
+            </div>
+
+            <!-- serviços -->
+            <div class="services-grid">
+                <div class="service-card" onclick="alert('Peça informações sobre visto de estudante!')"><i class="fas fa-graduation-cap"></i><h3>Visto Estudante</h3><p>ingresso académico</p></div>
+                <div class="service-card" onclick="alert('Fale connosco sobre visto de trabalho!')"><i class="fas fa-briefcase"></i><h3>Visto Trabalho</h3><p>autorização profissional</p></div>
+                <div class="service-card" onclick="alert('Saúde sem fronteiras!')"><i class="fas fa-heartbeat"></i><h3>Visto Saúde</h3><p>tratamento internacional</p></div>
+                <div class="service-card" onclick="alert('NIF/NISS rápido e fácil.')"><i class="fas fa-id-card"></i><h3>NIF | NISS</h3><p>número fiscal/segurança</p></div>
+                <div class="service-card" onclick="alert('Melhores tarifas aéreas.')"><i class="fas fa-plane"></i><h3>Passagem Aérea</h3><p>assessoria na reserva</p></div>
+                <div class="service-card" onclick="alert('Estamos aqui para ajudar.')"><i class="fas fa-question-circle"></i><h3>Apoio geral</h3><p>orientação personalizada</p></div>
+            </div>
+
+            <!-- equipa com equipeadministrativa.png adicionada -->
+            <div class="team-section">
+                <div class="section-title"><i class="fas fa-users"></i> Nossa equipa</div>
+                <div class="photo-gallery">
+                    <div class="photo-item"><div class="img-placeholder"><img src="mae1.png" alt="Lituania"></div><p>Lituania Machango</p><span>Fundadora e Consultora sênior </span></div>
+                    <div class="photo-item"><div class="img-placeholder"><img src="amelia.png" alt="Amélia"></div><p>Mariamo Chaganlal</p><span>vistos saúde</span></div>
+                    <div class="photo-item"><div class="img-placeholder"><i class="fas fa-user-graduate" style="font-size:4rem; line-height:140px;"></i></div><p>Dr. João Machango</p><span>processos académicos</span></div>
+                    <div class="photo-item"><div class="img-placeholder"><img src="equipeadministrativa.png" alt="Equipa administrativa" style="width:100%; height:100%; object-fit:cover;"></div><p>Cidalia Carlos</p><span>suporte Administrativo
+
+                    </span></div>
+                </div>
+            </div>
+
+            <!-- FORMULÁRIO (tamanho proporcional restaurado) -->
+            <div class="form-wrapper" id="contactar">
+                <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 2rem;">
+                    <i class="fas fa-file-signature" style="font-size: 2.5rem; color: #154e7a;"></i>
+                    <h2 style="font-weight: 600; color: #0b2e4a;">Pedir assistência / contratação</h2>
+                </div>
+                <form id="assistanceForm">
+                    <div class="form-grid">
+                        <div class="form-group"><label><i class="far fa-user"></i> Nome completo *</label><input type="text" id="nome" placeholder="Ex: Maria da Silva" required></div>
+                        <div class="form-group"><label><i class="far fa-envelope"></i> E-mail *</label><input type="email" id="email" placeholder="cliente@email.com" required></div>
+                        <div class="form-group"><label><i class="fas fa-phone-alt"></i> Telefone / WhatsApp</label><input type="text" id="telefone" placeholder="+351 916 518 440"></div>
+                        <div class="form-group"><label><i class="fas fa-globe"></i> Serviço de interesse *</label>
+                            <select id="servico" required>
+                                <option value="" disabled selected>— Selecione —</option><option>Visto de Estudante</option><option>Visto de Trabalho</option><option>Visto de Saúde</option><option>NIF / NISS</option><option>Assessoria Passagem Aérea</option><option>Outro / Apoio geral</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width"><label><i class="far fa-comment-dots"></i> Descreva a sua necessidade *</label><textarea id="mensagem" rows="4" placeholder="Gostaria de solicitar informações sobre..." required></textarea></div>
+                    </div>
+                    <div class="checkbox-line"><input type="checkbox" id="consent" checked required><label for="consent">Concordo em ser contactado(a).</label></div>
+                    <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Enviar pedido</button>
+                </form>
+                <div id="formFeedback" class="feedback-message"><i class="fas fa-check-circle"></i> Pedido enviado com sucesso!</div>
+            </div>
+
+            <!-- SEÇÃO DE AVALIAÇÕES (agora no fim) -->
+            <div class="testimonials-section">
+                <div class="section-title"><i class="fas fa-comment-dots" style="color:#1f6fb0;"></i> O que dizem nossos clientes</div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card"><div class="stars">★★★★★</div><p>"A Lituania foi incrível! Consegui meu visto de estudante em tempo recorde. Super recomendo."</p><div class="testimonial-author"><div class="author-avatar">AS</div><span>Ana Silva</span></div></div>
+                    <div class="testimonial-card"><div class="stars">★★★★★</div><p>"Atendimento profissional e muito acolhedor. A Dra. Amélia orientou todo o processo de saúde."</p><div class="testimonial-author"><div class="author-avatar">JM</div><span>João Mendes</span></div></div>
+                    <div class="testimonial-card"><div class="stars">★★★★☆</div><p>"Resolvi meu NIF e NISS rapidamente. Equipa muito eficiente. Voltarei para a passagem aérea."</p><div class="testimonial-author"><div class="author-avatar">CR</div><span>Carlos Rocha</span></div></div>
+                    <div class="testimonial-card add-feedback" onclick="document.getElementById('contactar').scrollIntoView({behavior:'smooth'});"><i class="fas fa-plus-circle"></i><p style="font-weight:600;">Deixe seu feedback</p><p style="font-size:0.9rem;">clique aqui para nos avaliar</p></div>
+                </div>
+            </div>
+
+            <footer>
+                <p>Atendimento profissional — segunda a sexta, 9h–18h</p>
+                <p>📞 <a href="tel:+351916518440">916 518 440</a>  |  ✉️ <a href="mailto:lituania.cuna@gmail.com">lituania.cuna@gmail.com</a></p>
+                <p>© Lituania Machango Consultoria — 5 anos de experiência, mais de 70 vistos concedidos</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const slides = document.querySelectorAll('.slide');
+            let currentSlide = 0;
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 5000);
+
+            const startBtn = document.getElementById('startButton');
+            const heroSection = document.getElementById('heroSection');
+            const mainContent = document.getElementById('mainContent');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+
+            startBtn.addEventListener('click', function() {
+                loadingOverlay.classList.add('active');
+                setTimeout(() => {
+                    loadingOverlay.classList.remove('active');
+                    heroSection.style.display = 'none';
+                    mainContent.classList.add('visible');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 4000);
+            });
+
+            const form = document.getElementById('assistanceForm');
+            const feedbackDiv = document.getElementById('formFeedback');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nome = document.getElementById('nome').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const servico = document.getElementById('servico').value;
+                const mensagem = document.getElementById('mensagem').value.trim();
+                const consent = document.getElementById('consent').checked;
+                if (!nome || !email || !servico || !mensagem || !consent) {
+                    alert('Preencha todos os campos obrigatórios.');
+                    return;
+                }
+                feedbackDiv.classList.add('show');
+                setTimeout(() => feedbackDiv.classList.remove('show'), 5000);
+            });
+        })();
+    </script>
+</body>
+</html>
